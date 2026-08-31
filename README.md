@@ -16,7 +16,6 @@ data/
   writing.json        ← array of { title, date, description, slug }
 css/style.css        ← shared styles
 js/render-list.js     ← renders the work/writing lists from their JSON files
-CNAME                 ← custom domain for GitHub Pages
 ```
 
 ## Editing content
@@ -31,12 +30,21 @@ Nothing here is auto-generated, so just edit and commit.
 
 ## Deploy (GitHub Pages)
 
+Currently deployed at the default Pages URL, no custom domain attached yet:
+
 1. Repo **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**
    → Save.
-2. Under **Settings → Pages → Custom domain**, enter `miguelfreitas.fyi`
-   (the `CNAME` file already carries this, but GitHub also stores it in
-   repo settings).
-3. Point your domain's DNS at GitHub Pages:
+2. Site is live at `https://migmfreitas.github.io/miguelfreitas.fyi/`.
+
+Links throughout the site use relative paths (`work.html`, not `/work.html`)
+so it works correctly at that subpath. **If a custom domain is attached
+later, that's no longer required but stays harmless.**
+
+### Switching to the custom domain later
+
+1. Add a `CNAME` file at the repo root containing `miguelfreitas.fyi`.
+2. Repo **Settings → Pages → Custom domain** → enter `miguelfreitas.fyi` → Save.
+3. Point DNS at GitHub Pages:
    - Apex domain (`miguelfreitas.fyi`) → four `A` records to:
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `www` subdomain (optional) → `CNAME` record to `migmfreitas.github.io`
