@@ -2,65 +2,181 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Miguel Freitas</title>
-  <meta name="description" content="Miguel Freitas — Product Designer based in Porto, Portugal." />
+  <meta name="description" content="Product Designer" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Miguel Freitas" />
+  <meta property="og:description" content="Product Designer" />
+  <meta property="og:image" content="https://miguelfreitas.fyi/assets/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Miguel Freitas" />
+  <meta name="twitter:description" content="Product Designer" />
+  <meta name="twitter:image" content="https://miguelfreitas.fyi/assets/images/og-image.png" />
+
+  <link rel="icon" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="site">
-    <div class="wrap">
-      <a class="wordmark" href="index.html">Miguel Freitas</a>
-      <nav class="site-nav">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="work.html">Work</a>
-        <a href="writing.html">Writing</a>
-      </nav>
-    </div>
-  </header>
+  <main class="page">
 
-  <main>
-    <div class="wrap">
-      <h1>Product Designer, based in Porto.</h1>
+    <!-- Hero -->
+    <section class="section hero">
+      <h1 class="section-title">Olá!<br />I'm Miguel</h1>
+      <div class="section-body">
+        <img class="portrait" src="assets/images/portrait.jpg" alt="Portrait, by Francisco" width="112" height="160" />
+      </div>
+    </section>
 
-      <!-- Replace with your real bio -->
-      <p class="lede">
-        I'm Miguel — I design digital products, and occasionally build the
-        tools I wish existed. This paragraph is a placeholder: swap it for
-        your own introduction.
-      </p>
-      <p class="muted">
-        Add a second paragraph here if useful — what you're working on now,
-        what you care about, or a line about how you got here.
-      </p>
+    <!-- About -->
+    <section class="section">
+      <h2 class="section-title">About</h2>
+      <div class="section-body">
+        <p>I am a Product Designer based in Porto, Portugal.</p>
+        <p>I have 9 years of experience crafting simple solutions to complex problems.</p>
+      </div>
+    </section>
 
-      <h2 style="margin-top: 56px;">Elsewhere</h2>
-      <ul class="links">
-        <li>
-          <a href="https://github.com/migmfreitas" target="_blank" rel="noopener">
-            <span>GitHub</span>
-            <span class="handle">@migmfreitas</span>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:you@example.com">
-            <span>Email</span>
-            <span class="handle">you@example.com</span>
-          </a>
-        </li>
-        <!-- Add more: LinkedIn, X/Twitter, Instagram, etc. -->
-      </ul>
-    </div>
+    <!-- Skills -->
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="section-body list">
+        <p>UX &amp; UI Design</p>
+        <p>Design Systems</p>
+        <p>Motion Design</p>
+        <p>Prototyping</p>
+        <p>Product and Business Thinking</p>
+        <p>Leadership</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+      <div class="section-body entries">
+
+        <div class="entry">
+          <a class="item-title" href="https://yld.com/" target="_blank" rel="noopener">YLD</a>
+          <p class="item-subtitle">Senior Product Designer, 2026 - Present</p>
+          <p class="item-note">Creating and scaling Design Systems.</p>
+        </div>
+
+        <div class="entry">
+          <h3 class="item-title">Career Break</h3>
+          <p class="item-subtitle">6 months, 2025</p>
+          <p class="item-note">I hiked São Miguel in the Azores, completed my first 100km bike ride, saw some of my favorite artists perform live (Aurora, Parcels, Julia Jacklin), and bought a cargo bike, teaching my dog to ride along with me.</p>
+          <div class="photos">
+            <img class="photo" src="assets/images/azores.jpg" alt="Azores" loading="lazy" />
+            <img class="photo" src="assets/images/bike.jpg" alt="Bike" loading="lazy" />
+            <img class="photo" src="assets/images/aurora.jpg" alt="Aurora Performance" loading="lazy" />
+            <img class="photo" src="assets/images/cargo-bike.jpg" alt="Cargo Bike" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://rows.com/" target="_blank" rel="noopener">Rows (now Superhuman)</a>
+          <p class="item-subtitle">Senior Product Designer, 2022 - 2025</p>
+          <p class="item-note">As part of the productivity leadership team, brough new features to this moders spreadsheet powered by AI.</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://mindera.com/" target="_blank" rel="noopener">Mindera</a>
+          <p class="item-subtitle">Product Designer, 2021 - 2022</p>
+          <p class="item-note">Working for Waitrose I partnered with a Product Owner to create internal tools from scratch.</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.blip.pt/" target="_blank" rel="noopener">Blip</a>
+          <p class="item-subtitle">Product Designer, 2019 - 2021</p>
+          <p class="item-note">Rebuilt the whole Betfair App, bringing it to modern standards while including rich content features to maximize the user experience.</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.instagram.com/gendesignstudio/" target="_blank" rel="noopener">Gen Design Studio (now CSG)</a>
+          <p class="item-subtitle">UI &amp; Motion Designer, 2017 - 2019</p>
+          <p class="item-note">Started as a motion designer supporting the product team and ended up creating and mantaining design sytems.</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.janeladigital.com/" target="_blank" rel="noopener">Janela Digital</a>
+          <p class="item-subtitle">Graphic Designer, 2015 - 2016</p>
+          <p class="item-note">Supporting the marketing team on both physical and digital supports.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="section-body">
+        <a class="item-title" href="portfolio/">See my work</a>
+        <p class="item-note portfolio-note">Note: my work is password protected out of respect for past teams. Reach out to me at <a href="mailto:hello@miguelfreitas.fyi">hello@miguelfreitas.fyi</a></p>
+      </div>
+    </section>
+
+    <!-- Learning -->
+    <section class="section">
+      <h2 class="section-title">Learning</h2>
+      <div class="section-body entries entries--loose">
+
+        <div class="entry">
+          <a class="item-title" href="https://designmatters.io/" target="_blank" rel="noopener">Craftmatters 2026</a>
+          <p class="item-subtitle">Porto</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://designmatters.io/" target="_blank" rel="noopener">Design Matters 2024</a>
+          <p class="item-subtitle">Copenhaghen</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.dive.club/advanced-figma" target="_blank" rel="noopener">Advanced Figma</a>
+          <p class="item-subtitle">Michael Riddering, 2024</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.offf.barcelona/" target="_blank" rel="noopener">OFFF 2023</a>
+          <p class="item-subtitle">Barcelona</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.dive.club/advanced-figma" target="_blank" rel="noopener">Figma Academy 2.0</a>
+          <p class="item-subtitle">Michael Riddering, 2023</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://www.dive.club/advanced-figma" target="_blank" rel="noopener">Figma Academy 1.0</a>
+          <p class="item-subtitle">Michael Riddering, 2022</p>
+        </div>
+
+        <div class="entry">
+          <h3 class="item-title">Post Graduation in Design</h3>
+          <p class="item-subtitle">University of Aveiro, 2013 - 2015</p>
+        </div>
+
+        <div class="entry">
+          <h3 class="item-title">Bachelor in Design</h3>
+          <p class="item-subtitle">University of Aveiro, 2010 - 2013</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section">
+      <h2 class="section-title">Contacts</h2>
+      <div class="section-body list">
+        <a class="item-title" href="mailto:hello@miguelfreitas.fyi">hello@miguelfreitas.fyi</a>
+        <a class="item-title" href="https://www.linkedin.com/in/miguelmfreitas" target="_blank" rel="noopener">linkedin</a>
+        <a class="item-title" href="https://dribbble.com/migmfreitas" target="_blank" rel="noopener">dribbble</a>
+      </div>
+    </section>
+
   </main>
-
-  <footer class="site">
-    <div class="wrap">
-      &copy; <span id="year"></span> Miguel Freitas
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>

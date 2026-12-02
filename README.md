@@ -1,32 +1,36 @@
 # miguelfreitas.fyi
 
-Personal website. Plain HTML/CSS/JS — no framework, no build step, no Framer.
+Personal website. Plain HTML/CSS — no framework, no build step, no Framer.
 Deploys via GitHub Pages.
+
+This is a hand-built copy of the original Framer site (same content, layout,
+fonts and images), meant as the base for adding CV, portfolio and interests
+pages later.
 
 ## Structure
 
 ```
-index.html          ← home / about
-work.html            ← work listing, reads data/work.json
-writing.html          ← writing listing, reads data/writing.json
-writing/
-  example-post.html  ← template for a post — copy it, don't edit in place
-data/
-  work.json          ← array of { title, year, description, url }
-  writing.json        ← array of { title, date, description, slug }
-css/style.css        ← shared styles
-js/render-list.js     ← renders the work/writing lists from their JSON files
+index.html              ← home: hero, about, skills, experience, portfolio, learning, contacts
+portfolio/index.html    ← portfolio page (embeds the password-protected Figma prototype)
+css/style.css           ← all styles; colours and spacing are CSS variables at the top
+assets/fonts/           ← Outfit (300 + 600), self-hosted, SIL Open Font License
+assets/images/          ← portrait, career-break photos, favicon, social share image
 ```
 
 ## Editing content
 
-- **Home page copy** — edit `index.html` directly (bio, links).
-- **Add a work item** — add an entry to `data/work.json`.
-- **Add a post** — copy `writing/example-post.html` to
-  `writing/<slug>.html`, write it, then add a matching entry to
-  `data/writing.json` with the same `slug`.
+Everything is in `index.html`, one `<section>` per block. To add an entry,
+copy an existing `<div class="entry">` in the same section and change the text.
 
-Nothing here is auto-generated, so just edit and commit.
+- Experience / Learning entries: `item-title` (link or heading),
+  `item-subtitle`, optional `item-note`.
+- Career-break photos: swap files in `assets/images/` and update the
+  `<img class="photo">` tags (four photos, positioned by CSS).
+- New page: copy `portfolio/index.html` as a starting point, or make a new
+  folder with an `index.html` that links `../css/style.css`.
+
+Preview locally with `python3 -m http.server` from the repo root, then open
+http://localhost:8000.
 
 ## Deploy (GitHub Pages)
 
