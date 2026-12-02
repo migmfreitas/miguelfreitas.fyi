@@ -242,7 +242,7 @@ img {
 
 /* Subtle lift on hover; click opens the photo bigger */
 .photo {
-  cursor: zoom-in;
+  cursor: pointer;
   transition: scale 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -266,7 +266,7 @@ img {
   max-width: 92vw;
   max-height: 92vh;
   overflow: visible;
-  cursor: zoom-out;
+  cursor: pointer;
 }
 
 .lightbox::backdrop {
