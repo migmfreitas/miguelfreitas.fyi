@@ -72,6 +72,49 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links: a small arrow slides in at the end of the text on hover.
+   ↗ for links that open another site, → for everything else. */
+a.item-title,
+.item-note a,
+.topbar-nav a {
+  text-decoration: none;
+}
+
+a.item-title::after,
+.item-note a::after,
+.topbar-nav a::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 0.3em;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+a.item-title[target="_blank"]::after {
+  content: "↗";
+  transform: translate(-3px, 3px);
+}
+
+a.item-title:hover::after,
+a.item-title:focus-visible::after,
+.item-note a:hover::after,
+.item-note a:focus-visible::after,
+.topbar-nav a:hover::after,
+.topbar-nav a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.item-title::after,
+  .item-note a::after,
+  .topbar-nav a::after {
+    transition: none;
+  }
+}
+
 img {
   display: block;
   max-width: 100%;
