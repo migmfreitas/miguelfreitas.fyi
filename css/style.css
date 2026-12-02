@@ -75,12 +75,14 @@ a:hover {
 /* Links: a small arrow slides in at the end of the text on hover.
    ↗ for links that open another site, → for everything else. */
 a.item-title,
+.item-title a,
 .item-note a,
 .topbar-nav a {
   text-decoration: none;
 }
 
 a.item-title::after,
+.item-title a::after,
 .item-note a::after,
 .topbar-nav a::after {
   content: "→";
@@ -92,13 +94,16 @@ a.item-title::after,
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-a.item-title[target="_blank"]::after {
+a.item-title[target="_blank"]::after,
+.item-title a[target="_blank"]::after {
   content: "↗";
   transform: translate(-3px, 3px);
 }
 
 a.item-title:hover::after,
 a.item-title:focus-visible::after,
+.item-title a:hover::after,
+.item-title a:focus-visible::after,
 .item-note a:hover::after,
 .item-note a:focus-visible::after,
 .topbar-nav a:hover::after,
@@ -107,8 +112,25 @@ a.item-title:focus-visible::after,
   transform: none;
 }
 
+/* Links inside a line of text take no space until hovered,
+   so the text after them doesn't get a gap. */
+.item-title a::after {
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  transition: opacity 0.2s ease, transform 0.2s ease, width 0.2s ease, margin 0.2s ease;
+}
+
+.item-title a:hover::after,
+.item-title a:focus-visible::after {
+  width: 0.9em;
+  margin-left: 0.3em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   a.item-title::after,
+  .item-title a::after,
   .item-note a::after,
   .topbar-nav a::after {
     transition: none;
