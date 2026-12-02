@@ -72,8 +72,9 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Links: a small arrow slides in at the end of the text on hover.
-   ↗ for links that open another site, → for everything else. */
+/* Links: an arrow always sits at the end of the text.
+   On hover it turns up-right (↗) for links to other sites,
+   and nudges forward for links within the site or to email. */
 a.item-title,
 .item-title a,
 .item-note a,
@@ -89,15 +90,7 @@ a.item-title::after,
   display: inline-block;
   margin-left: 0.3em;
   font-weight: 300;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-a.item-title[target="_blank"]::after,
-.item-title a[target="_blank"]::after {
-  content: "↗";
-  transform: translate(-3px, 3px);
+  transition: transform 0.25s ease;
 }
 
 a.item-title:hover::after,
@@ -108,24 +101,14 @@ a.item-title:focus-visible::after,
 .item-note a:focus-visible::after,
 .topbar-nav a:hover::after,
 .topbar-nav a:focus-visible::after {
-  opacity: 1;
-  transform: none;
+  transform: translateX(3px);
 }
 
-/* Links inside a line of text take no space until hovered,
-   so the text after them doesn't get a gap. */
-.item-title a::after {
-  width: 0;
-  margin-left: 0;
-  overflow: hidden;
-  vertical-align: bottom;
-  transition: opacity 0.2s ease, transform 0.2s ease, width 0.2s ease, margin 0.2s ease;
-}
-
-.item-title a:hover::after,
-.item-title a:focus-visible::after {
-  width: 0.9em;
-  margin-left: 0.3em;
+a.item-title[target="_blank"]:hover::after,
+a.item-title[target="_blank"]:focus-visible::after,
+.item-title a[target="_blank"]:hover::after,
+.item-title a[target="_blank"]:focus-visible::after {
+  transform: rotate(-45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
