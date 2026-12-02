@@ -183,5 +183,30 @@
     </section>
 
   </main>
+
+  <!-- Bigger view of the Career Break photos -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <img alt="" />
+  </dialog>
+  <script>
+    (function () {
+      var box = document.getElementById("lightbox");
+      var big = box.querySelector("img");
+      document.querySelectorAll(".photo").forEach(function (photo) {
+        photo.tabIndex = 0;
+        photo.setAttribute("role", "button");
+        function open() {
+          big.src = photo.src;
+          big.alt = photo.alt;
+          box.showModal();
+        }
+        photo.addEventListener("click", open);
+        photo.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+      box.addEventListener("click", function () { box.close(); });
+    })();
+  </script>
 </body>
 </html>
