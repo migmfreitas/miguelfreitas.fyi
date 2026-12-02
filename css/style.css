@@ -72,9 +72,8 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Links: an arrow always sits at the end of the text.
-   On hover it turns up-right (↗) for links to other sites,
-   and nudges forward for links within the site or to email. */
+/* Links: an arrow always sits at the end of the text, tilted up (↗).
+   On hover it rotates down to point forward (→). */
 a.item-title,
 .item-title a,
 .item-note a,
@@ -89,7 +88,9 @@ a.item-title::after,
   content: "→";
   display: inline-block;
   margin-left: 0.3em;
-  font-weight: 300;
+  font-weight: inherit;
+  -webkit-text-stroke: 0.4px currentColor;
+  transform: rotate(-45deg);
   transition: transform 0.25s ease;
 }
 
@@ -101,14 +102,7 @@ a.item-title:focus-visible::after,
 .item-note a:focus-visible::after,
 .topbar-nav a:hover::after,
 .topbar-nav a:focus-visible::after {
-  transform: translateX(3px);
-}
-
-a.item-title[target="_blank"]:hover::after,
-a.item-title[target="_blank"]:focus-visible::after,
-.item-title a[target="_blank"]:hover::after,
-.item-title a[target="_blank"]:focus-visible::after {
-  transform: rotate(-45deg);
+  transform: rotate(0deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
