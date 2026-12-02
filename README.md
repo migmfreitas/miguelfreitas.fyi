@@ -32,24 +32,22 @@ copy an existing `<div class="entry">` in the same section and change the text.
 Preview locally with `python3 -m http.server` from the repo root, then open
 http://localhost:8000.
 
-## Deploy (GitHub Pages)
+## Deploy (GitHub Pages + custom domain)
 
-Currently deployed at the default Pages URL, no custom domain attached yet:
+The site is served by GitHub Pages from `main` / `(root)` on the custom domain
+`miguelfreitas.fyi` (set by the `CNAME` file at the repo root).
 
-1. Repo **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**
-   → Save.
-2. Site is live at `https://migmfreitas.github.io/miguelfreitas.fyi/`.
+DNS for `miguelfreitas.fyi` points at GitHub Pages:
 
-Links throughout the site use relative paths (`work.html`, not `/work.html`)
-so it works correctly at that subpath. **If a custom domain is attached
-later, that's no longer required but stays harmless.**
+| Type    | Host  | Value                                                                 |
+|---------|-------|-----------------------------------------------------------------------|
+| `A`     | `@`   | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `AAAA`  | `@`   | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| `CNAME` | `www` | `migmfreitas.github.io`                                               |
 
-### Switching to the custom domain later
+**Enforce HTTPS** is turned on in **Settings → Pages** once GitHub has issued
+the certificate.
 
-1. Add a `CNAME` file at the repo root containing `miguelfreitas.fyi`.
-2. Repo **Settings → Pages → Custom domain** → enter `miguelfreitas.fyi` → Save.
-3. Point DNS at GitHub Pages:
-   - Apex domain (`miguelfreitas.fyi`) → four `A` records to:
-     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `www` subdomain (optional) → `CNAME` record to `migmfreitas.github.io`
-4. Once DNS propagates, enable **Enforce HTTPS** in the Pages settings.
+Links use relative paths (`portfolio/`, not `/portfolio/`), so the site also
+works at `https://migmfreitas.github.io/miguelfreitas.fyi/` (which redirects
+to the custom domain once it is set).
