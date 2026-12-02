@@ -184,7 +184,7 @@
 
   </main>
 
-  <!-- Bigger view of the Career Break photos -->
+  <!-- Bigger view of the portrait and Career Break photos -->
   <dialog class="lightbox" id="lightbox" aria-label="Photo">
     <img alt="" />
   </dialog>
@@ -192,7 +192,7 @@
     (function () {
       var box = document.getElementById("lightbox");
       var big = box.querySelector("img");
-      document.querySelectorAll(".photo").forEach(function (photo) {
+      document.querySelectorAll(".portrait, .photo").forEach(function (photo) {
         photo.tabIndex = 0;
         photo.setAttribute("role", "button");
         function open() {

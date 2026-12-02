@@ -240,12 +240,15 @@ img {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Subtle lift on hover; click opens the photo bigger */
+/* Subtle lift on hover; click opens the photo bigger (portrait and Career Break photos) */
+.portrait,
 .photo {
   cursor: pointer;
   transition: scale 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease;
 }
 
+.portrait:hover,
+.portrait:focus-visible,
 .photo:hover,
 .photo:focus-visible {
   scale: 1.04;
@@ -254,6 +257,7 @@ img {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
+.portrait:focus-visible,
 .photo:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
@@ -291,6 +295,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portrait,
   .photo { transition: none; }
   .lightbox[open] { animation: none; }
 }
