@@ -78,7 +78,7 @@
         </div>
 
         <div class="entry">
-          <a class="item-title" href="https://rows.com/" target="_blank" rel="noopener">Rows (now Superhuman)</a>
+          <a class="item-title" href="https://superhuman.com/" target="_blank" rel="noopener">Rows, now Superhuman</a>
           <p class="item-subtitle">Senior Product Designer, 2022 - 2025</p>
           <p class="item-note">As part of the productivity leadership team, brought new features to this modern spreadsheet powered by AI.</p>
         </div>
@@ -96,7 +96,7 @@
         </div>
 
         <div class="entry">
-          <a class="item-title" href="https://www.instagram.com/gendesignstudio/" target="_blank" rel="noopener">Gen Design Studio (now CSG)</a>
+          <a class="item-title" href="https://www.instagram.com/gendesignstudio/" target="_blank" rel="noopener">Gen Design Studio, now CSG</a>
           <p class="item-subtitle">UI &amp; Motion Designer, 2017 - 2019</p>
           <p class="item-note">Started as a motion designer supporting the product team and ended up creating and maintaining design systems.</p>
         </div>
@@ -115,7 +115,7 @@
       <h2 class="section-title">Portfolio</h2>
       <div class="section-body">
         <a class="item-title" href="portfolio/">See my work</a>
-        <p class="item-note portfolio-note">Note: my work is password protected out of respect for past teams. Reach out to me at <a href="mailto:hello@miguelfreitas.fyi">hello@miguelfreitas.fyi</a></p>
+        <p class="item-note portfolio-note">Note: my work is password protected out of respect for past teams. Reach out to me at <a href="mailto:miguelmendesfreitas@gmail.com">miguelmendesfreitas@gmail.com</a></p>
       </div>
     </section>
 
@@ -125,13 +125,18 @@
       <div class="section-body entries entries--loose">
 
         <div class="entry">
-          <a class="item-title" href="https://designmatters.io/" target="_blank" rel="noopener">Craftmatters 2026</a>
-          <p class="item-subtitle">Porto</p>
+          <a class="item-title" href="https://www.sxc.se/" target="_blank" rel="noopener">STHLM Xperience Conference</a>
+          <p class="item-subtitle">Stockholm, 2026</p>
         </div>
 
         <div class="entry">
-          <a class="item-title" href="https://designmatters.io/" target="_blank" rel="noopener">Design Matters 2024</a>
-          <p class="item-subtitle">Copenhagen</p>
+          <a class="item-title" href="https://designmatters.io/" target="_blank" rel="noopener">Craftmatters</a>
+          <p class="item-subtitle">Porto, 2026</p>
+        </div>
+
+        <div class="entry">
+          <a class="item-title" href="https://designmatters.io/" target="_blank" rel="noopener">Design Matters</a>
+          <p class="item-subtitle">Copenhagen, 2024</p>
         </div>
 
         <div class="entry">
@@ -140,8 +145,8 @@
         </div>
 
         <div class="entry">
-          <a class="item-title" href="https://www.offf.barcelona/" target="_blank" rel="noopener">OFFF 2023</a>
-          <p class="item-subtitle">Barcelona</p>
+          <a class="item-title" href="https://www.offf.barcelona/" target="_blank" rel="noopener">OFFF</a>
+          <p class="item-subtitle">Barcelona, 2023</p>
         </div>
 
         <div class="entry">
@@ -171,12 +176,37 @@
     <section class="section">
       <h2 class="section-title">Contacts</h2>
       <div class="section-body list">
-        <a class="item-title" href="mailto:hello@miguelfreitas.fyi">hello@miguelfreitas.fyi</a>
+        <a class="item-title" href="mailto:miguelmendesfreitas@gmail.com">miguelmendesfreitas@gmail.com</a>
         <a class="item-title" href="https://www.linkedin.com/in/miguelmfreitas" target="_blank" rel="noopener">linkedin</a>
         <a class="item-title" href="https://dribbble.com/migmfreitas" target="_blank" rel="noopener">dribbble</a>
       </div>
     </section>
 
   </main>
+
+  <!-- Bigger view of the portrait and Career Break photos -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <img alt="" />
+  </dialog>
+  <script>
+    (function () {
+      var box = document.getElementById("lightbox");
+      var big = box.querySelector("img");
+      document.querySelectorAll(".portrait, .photo").forEach(function (photo) {
+        photo.tabIndex = 0;
+        photo.setAttribute("role", "button");
+        function open() {
+          big.src = photo.src;
+          big.alt = photo.alt;
+          box.showModal();
+        }
+        photo.addEventListener("click", open);
+        photo.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+      box.addEventListener("click", function () { box.close(); });
+    })();
+  </script>
 </body>
 </html>
